@@ -29,7 +29,17 @@ Rscript scripts/00_setup.R          # install packages
 Rscript scripts/01_get_data_2018.R  # download 2018 data
 Rscript scripts/02_explore_2018.R   # summarise its format
 Rscript scripts/03_build_2025.R     # build 2025 data (needs the zips below)
+Rscript scripts/04_fit_votes.R 2018 14 14       # fit LBM-MNAR (year K L [mnar|mar] [n_ballots])
+Rscript scripts/05_compare_2018_2025.R          # descriptive comparison, figures
+Rscript tests/test_lbm_mnar.R                   # gradient check + simulated recovery
 ```
+
+The model is in `R/lbm_mnar.R` (variational EM, spectral initialisation, ICL, simulator)
+with the expensive missing-cell computation in C++ (`src/lbm_mnar.cpp`, compiled on first
+use with Rcpp; needs Rtools on Windows). It maximises the paper's variational criterion with
+the same Taylor approximations as the authors' code, by block-coordinate ascent (L-BFGS-B
+for continuous parameters, closed-form updates for the rest) instead of a single L-BFGS.
+For 2025, `04_fit_votes.R` uses 1,256 ballots drawn at random (seed 2025) to match 2018.
 
 In R, `source("R/load_votes.R")` then `load_votes("data/raw/2018")` or
 `load_votes("data/processed/2025")` returns `list(X, rows, cols)`.
@@ -53,8 +63,11 @@ Raw files from data.assemblee-nationale.fr, saved in `data/raw/2025/`:
 in the same format as 2018, with one addition: `NA` marks cells where the person was not an MP
 on that day, so they can be left out of the likelihood rather than counted as missing votes.
 
-- `votes.txt`: 616 x 4422 (MPs x ballots). `1` yes, `-1` no, `0` abstained / did not vote /
-  absent, `NA` not in office. 72.8% of in-office cells are `0`.
+- `votes.txt`: 614 x 4422 (MPs x ballots). `1` yes, `-1` no, `0` abstained / did not vote /
+  absent, `NA` not applicable: not an MP that day, or member of the government (ministers keep
+  their seat for a month after appointment but cannot vote; the Assembly lists them as
+  non-voting). Two MPs in government for their whole 2025 term are dropped. Vote corrections
+  ("mises au point") are ignored, as in the paper. 72.7% of applicable cells are `0`.
 - `deputes.json`: `{acteur, nom, prenom, groupe, seat, departement, periodes}` per row.
 - `texts.json`: `{uid, numero, date, type, sort, demandeur, titre}` per column, sorted by date.
 - `votes_seat.txt` + `seats.json`: alternative with one row per seat (577 rows), each cell taken

@@ -92,6 +92,17 @@ acteur_seats <- function(a, legislature = "17") {
   )))
 }
 
+# Periods as a member of the government (typeOrgane GOUVERNEMENT)
+acteur_gov <- function(a) {
+  ms <- Filter(function(m) identical(m$typeOrgane, "GOUVERNEMENT"), as_items(a$mandats$mandat))
+  if (!length(ms)) return(NULL)
+  rbindlist(lapply(ms, function(m) data.table(
+    acteur = chr(a$uid$`#text` %||% a$uid),
+    debut  = as.Date(chr(m$dateDebut)),
+    fin    = as.Date(chr(m$dateFin))
+  )))
+}
+
 read_organe_labels <- function(amo_dir, ids) {
   rbindlist(lapply(unique(ids), function(id) {
     o <- jsonlite::read_json(file.path(amo_dir, "organe", paste0(id, ".json")),
