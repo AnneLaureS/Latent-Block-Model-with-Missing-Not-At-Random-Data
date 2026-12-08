@@ -29,7 +29,7 @@ Rscript scripts/00_setup.R          # install packages
 Rscript scripts/01_get_data_2018.R  # download 2018 data
 Rscript scripts/02_explore_2018.R   # summarise its format
 Rscript scripts/03_build_2025.R     # build 2025 data (needs the zips below)
-Rscript scripts/04_fit_votes.R 2018 14 14       # fit LBM-MNAR (year K L [mnar|mar] [n_ballots])
+Rscript scripts/04_fit_votes.R 2018 14 14       # fit LBM-MNAR (year K L [mnar|mar] [n_ballots] [seed] [tol])
 Rscript scripts/05_compare_2018_2025.R          # descriptive comparison, figures
 Rscript tests/test_lbm_mnar.R                   # gradient check + simulated recovery
 ```
@@ -40,6 +40,8 @@ use with Rcpp; needs Rtools on Windows). It maximises the paper's variational cr
 the same Taylor approximations as the authors' code, by block-coordinate ascent (L-BFGS-B
 for continuous parameters, closed-form updates for the rest) instead of a single L-BFGS.
 For 2025, `04_fit_votes.R` uses 1,256 ballots drawn at random (seed 2025) to match 2018.
+The fit is saved to `results/fits/` after every iteration: a run can be killed at any time
+and the file analysed (`converged` says whether it finished); the same command resumes it.
 
 In R, `source("R/load_votes.R")` then `load_votes("data/raw/2018")` or
 `load_votes("data/processed/2025")` returns `list(X, rows, cols)`.
