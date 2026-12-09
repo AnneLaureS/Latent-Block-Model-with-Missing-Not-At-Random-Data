@@ -121,7 +121,7 @@ noms <- compo[, .(x = -1.08, y = min(lab[year == .BY$year, y]) - 0.1,
                   txt = pack_lines(paste0(groupe, " : ", nom), 100)),
                by = year]
 enp <- compo[, .(enp = 1 / sum((sieges / sum(sieges))^2), n = sum(sieges), g = .N), by = year]
-strip <- setNames(sprintf("%s : %d députés, %d groupes, %.1f groupes effectifs", enp$year, enp$n, enp$g, enp$enp),
+strip <- setNames(sprintf("%s : %d députés, %d groupes", enp$year, enp$n, enp$g),
                   enp$year)
 p <- ggplot(seats, aes(x, y)) +
   geom_point(aes(colour = col), size = 1.9) +
@@ -130,15 +130,15 @@ p <- ggplot(seats, aes(x, y)) +
   geom_text(data = noms, aes(label = txt), colour = ink2, size = 2.5, hjust = 0, vjust = 1, lineheight = 1.05) +
   scale_colour_identity() +
   facet_wrap(~ year, labeller = as_labeller(strip)) +
-  coord_fixed(xlim = c(-1.08, 1.08), ylim = c(-0.8, 1.02), clip = "off") +
+  coord_fixed(xlim = c(-1.08, 1.08), ylim = c(-0.74, 1.02), clip = "off") +
   labs(title = "Composition de l'Assemblée nationale",
        caption = paste0("Sources : 2018, données de l'article (Frisch et al., 2022) ; 2025, data.assemblee-nationale.fr, députés en fonction au ",
                         format(last_day, "%d/%m/%Y"), ".")) +
   theme_void(base_size = 12) +
-  theme(plot.title = element_text(face = "bold", colour = ink, hjust = 0.5), strip.text = element_text(colour = ink, face = "bold"),
-        plot.caption = element_text(colour = ink2, hjust = 0, size = 9),
+  theme(plot.title = element_text(face = "bold", colour = ink, hjust = 0.5, margin = margin(b = 14)), strip.text = element_text(colour = ink, face = "bold"),
+        plot.caption = element_text(colour = ink2, hjust = 0, size = 9, margin = margin(t = 0)),
         plot.margin = margin(8, 8, 8, 8))
-save_fig(p, "hemicycles_2018_2025.png", w = 11, h = 5.7)
+save_fig(p, "hemicycles_2018_2025.png", w = 11, h = 5.5)
 
 # ---- 2. Participation by group, both years ---------------------------------------
 gp <- rbind(grp[, .(year, groupe, famille = as.character(famille), ordre, participation)],
@@ -181,8 +181,7 @@ p <- ggplot(grp, aes(participation, oui)) +
   facet_wrap(~ year) +
   labs(title = "Qui vient voter, et comment",
        subtitle = "Chaque point est un groupe (taille = nombre de députés)",
-       x = "Participation (votes exprimés / scrutins)", y = "Part de « oui » parmi les votes exprimés",
-       caption = "En 2018 l'opposition vote surtout « oui » quand elle est présente (ses amendements), la majorité surtout « non ».") +
+       x = "Participation (votes exprimés / scrutins)", y = "Part de « oui » parmi les votes exprimés") +
   guides(colour = guide_legend(override.aes = list(size = 4)))
 save_fig(p, "participation_oui.png", w = 10, h = 5)
 
