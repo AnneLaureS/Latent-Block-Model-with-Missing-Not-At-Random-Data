@@ -267,31 +267,51 @@ init_params <- function(d, K, L, mnar, init = c("spectral", "random")) {
 #' Fit the LBM with MNAR (or MAR) missingness.
 #' @param X matrix coded 1 / -1 / 0 / NA (see top of file)
 #' @param K,L numbers of row and column classes
+#' @param checkpoint optional .rds path: the current fit is saved there after
+#'   every iteration (with converged = FALSE until the end), so the run can be
+#'   killed at any time and the last state analysed or resumed
+#' @param resume optional fit object (e.g. readRDS(checkpoint)) to continue from
+#' @param extra optional named list stored in the result (e.g. data labels)
 #' @return list with parameters, criterion J, ICL, MAP classes, trace
 fit_lbm_mnar <- function(X, K, L, mnar = TRUE, init = "spectral", seed = 1,
                          max_iter = 200, cont_maxit = 50, tol = 1e-7,
-                         threads = 0L, verbose = TRUE, d = NULL) {
+                         threads = 0L, verbose = TRUE, d = NULL,
+                         checkpoint = NULL, resume = NULL, extra = NULL) {
   set.seed(seed)
   if (is.null(d)) d <- prepare_lbm_data(X)
-  par <- init_params(d, K, L, mnar, init)
-  J_old <- -Inf; trace <- numeric(0); t0 <- Sys.time()
-  for (it in seq_len(max_iter)) {
+  if (is.null(resume)) {
+    par <- init_params(d, K, L, mnar, init); trace <- numeric(0); sec0 <- 0
+  } else {
+    stopifnot(resume$K == K, resume$L == L, resume$mnar == mnar)
+    par <- resume$par; trace <- resume$trace; sec0 <- resume$seconds
+  }
+  J_old <- if (length(trace)) trace[length(trace)] else -Inf
+  t0 <- Sys.time(); converged <- FALSE
+  make_fit <- function(J) {
+    c(list(par = par, J = J, icl = icl(par, J, d, mnar), K = K, L = L, mnar = mnar,
+         rows = max.col(par$tau, "first"), cols = max.col(par$eta, "first"),
+         trace = trace, iterations = length(trace), converged = converged,
+         seconds = sec0 + as.numeric(difftime(Sys.time(), t0, units = "secs"))), extra)
+  }
+  for (it in seq_len(max_iter - length(trace))) {
     par <- step_cont(par, d, mnar, cont_maxit, threads)
     par <- step_closed(par, mnar)
     par <- step_classes(par, d, threads)
     par <- step_closed(par, mnar)
     J <- criterion(par, d, mnar, kernel_call(par, d, threads = threads))
     trace <- c(trace, J)
-    if (verbose) cat(sprintf("[K=%d L=%d %s] iter %3d  J = %.3f  (%.0fs)\n", K, L,
-                             if (mnar) "MNAR" else "MAR", it, J,
-                             as.numeric(difftime(Sys.time(), t0, units = "secs"))))
-    if (abs(J - J_old) < tol * abs(J)) break
+    converged <- abs(J - J_old) < tol * abs(J)
+    fit <- make_fit(J)
+    if (verbose) cat(sprintf("[K=%d L=%d %s] iter %3d  J = %.3f  (+%.3f, %.0fs)\n", K, L,
+                             if (mnar) "MNAR" else "MAR", length(trace), J, J - J_old,
+                             fit$seconds))
+    if (!is.null(checkpoint)) {  # write then rename, so a kill never leaves a broken file
+      tmp <- paste0(checkpoint, ".tmp"); saveRDS(fit, tmp); file.rename(tmp, checkpoint)
+    }
+    if (converged) break
     J_old <- J
   }
-  list(par = par, J = J, icl = icl(par, J, d, mnar), K = K, L = L, mnar = mnar,
-       rows = max.col(par$tau, "first"), cols = max.col(par$eta, "first"),
-       trace = trace, iterations = it,
-       seconds = as.numeric(difftime(Sys.time(), t0, units = "secs")))
+  fit
 }
 
 # Asymptotic ICL (paper, Section 5.1): J - H(q) - penalties
