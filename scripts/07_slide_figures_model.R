@@ -99,9 +99,11 @@ for (y in years) {
     scale_y_reverse(expand = c(0, 0)) +
     scale_x_continuous(expand = c(0, 0)) +
     coord_cartesian(clip = "off") +
-    labs(x = sprintf("%d scrutins, par classe", ncol(M)),
+    labs(title = sprintf("%s, %d × %d", y, size[[y]][1], size[[y]][2]),
+         x = sprintf("%d scrutins, par classe", ncol(M)),
          y = sprintf("%d députés, par classe", nrow(M))) +
     theme(panel.grid = element_blank(), axis.text = element_blank(),
+          plot.title = element_text(size = 18),
           axis.title = element_text(colour = ink, size = 13), legend.text = element_text(size = 15),
           legend.key.size = unit(0.7, "cm"), plot.margin = margin(8, 210, 8, 8))
   save_fig(p, sprintf("matrice_%s%s.png", y, tag(y)), w = 10, h = 6.5)
