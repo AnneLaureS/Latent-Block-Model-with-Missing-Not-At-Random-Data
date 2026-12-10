@@ -31,6 +31,11 @@ Rscript scripts/02_explore_2018.R   # summarise its format
 Rscript scripts/03_build_2025.R     # build 2025 data (needs the zips below)
 Rscript scripts/04_fit_votes.R 2018 14 14       # fit LBM-MNAR (year K L [mnar|mar] [n_ballots] [seed] [tol])
 Rscript scripts/05_compare_2018_2025.R          # descriptive comparison, figures
+Rscript scripts/06_slide_figures_data.R         # slide figures on the raw data
+Rscript scripts/07_slide_figures_model.R 14 14  # slide figures on the fits (K L [K2025 L2025])
+Rscript scripts/08_fit_grid.R 2025              # fits on a K x L grid, MNAR and MAR
+Rscript scripts/09_icl_figure.R                 # ICL of all fits (choice of K, L, MNAR vs MAR)
+Rscript scripts/10_matrice_article.R 2018 14 14 # vote matrix ordered like the paper's Fig. 11
 Rscript tests/test_lbm_mnar.R                   # gradient check + simulated recovery
 ```
 
@@ -76,3 +81,13 @@ on that day, so they can be left out of the likelihood rather than counted as mi
   from whoever held the seat that day (`NA` while vacant).
 - `results/seat_changes_2025.csv`: the 39 seats that changed hands in 2025, with causes
   (mostly ministers handing their seat to a substitute and coming back; 5 by-elections).
+
+## Results
+
+- `results/RESULTATS_POUR_SLIDES.md`: summary of every result (in French), figures and how
+  to read them.
+- `results/figures/`: descriptive figures (`05`); `results/figures/slides/`: slide figures
+  (`06`, `07`, `09`, `10`).
+- `results/tables/`: CSV tables (group statistics, agreement, ICL).
+- `results/fits/`: fitted models (`<year>_<mnar|mar>_K<K>_L<L>.rds`), with their logs in
+  `results/logs/`.

@@ -24,20 +24,23 @@ for (y in unique(tab$year)) {
   if (nrow(d) < 2) next
   best <- d[which.max(ICL)]
   d[, ecart := ICL - best$ICL]
-  p <- ggplot(d, aes(factor(L), factor(K), fill = ecart)) +
-    geom_tile(colour = "white", linewidth = 1) +
-    geom_text(aes(label = ifelse(ecart == 0, "max", sprintf("%.0f", ecart)),
-                  colour = ecart < 0.5 * min(ecart)), size = 3.4) +
-    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = ink), guide = "none") +
-    scale_fill_gradient(low = "#0e3d7e", high = "#cce3fd", name = "ICL − ICL max") +
-    facet_wrap(~ model) +
-    labs(title = sprintf("%s : quel nombre de classes ? (ICL)", y),
-         subtitle = sprintf("Meilleur modèle : %s, K = %d, L = %d (ICL = %.0f)", best$model, best$K, best$L, best$ICL),
-         x = "L (classes de scrutins)", y = "K (classes de députés)") +
-    theme_minimal(base_size = 12) +
-    theme(panel.grid = element_blank(), legend.position = "right",
+  d[, nom := sprintf("%s %d × %d", model, K, L)]
+  d[, nom := factor(nom, levels = nom[order(ecart)])]
+  p <- ggplot(d, aes(ecart, nom, colour = model)) +
+    geom_vline(xintercept = 0, colour = "#cccccc", linewidth = 0.5) +
+    geom_segment(aes(x = 0, xend = ecart, yend = nom), linewidth = 2) +
+    geom_point(size = 4) +
+    geom_text(aes(label = ifelse(ecart == 0, "meilleur", sprintf("%.0f", ecart))),
+              hjust = 1.35, colour = ink, size = 3.6) +
+    scale_colour_manual(values = c(MNAR = "#2a6fbb", MAR = "#e08a1e"), name = NULL) +
+    scale_x_continuous(expand = expansion(mult = c(0.18, 0.05))) +
+    labs(title = sprintf("%s : comparaison des modèles (ICL)", y),
+         subtitle = sprintf("Écart au meilleur modèle (%s %d × %d) ; plus proche de 0 = meilleur", best$model, best$K, best$L),
+         x = "ICL − ICL du meilleur modèle", y = NULL) +
+    theme_minimal(base_size = 13) +
+    theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+          legend.position = "top", axis.text.y = element_text(colour = ink, size = 12),
           plot.title = element_text(face = "bold", hjust = 0.5, colour = ink),
-          plot.subtitle = element_text(hjust = 0.5, colour = ink2),
-          strip.text = element_text(face = "bold", colour = ink))
-  ggsave(file.path(out, sprintf("icl_%s.png", y)), p, width = 9, height = 4.5, dpi = 300, bg = "white")
+          plot.subtitle = element_text(hjust = 0.5, colour = ink2))
+  ggsave(file.path(out, sprintf("icl_%s.png", y)), p, width = 9, height = 1.6 + 0.55 * nrow(d), dpi = 300, bg = "white")
 }
