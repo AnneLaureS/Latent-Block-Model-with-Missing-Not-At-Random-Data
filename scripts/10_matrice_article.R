@@ -71,27 +71,26 @@ p1 <- ggplot(dt, aes(c, r)) +
            yend = head(rcut, -1) + 0.5, colour = ink, linewidth = 0.3) +
   geom_vline(xintercept = head(ccut, -1) + 0.5, colour = ink, linewidth = 0.3) +
   geom_text(data = desc, aes(x = -25, y = mid, label = sprintf("%d: %s", rang, txt)),
-            hjust = 1, size = 2.3, colour = ink, lineheight = 0.9) +
-  geom_text(data = cmid, aes(x = x, y = -10, label = lab), size = 2.8, colour = ink) +
+            hjust = 1, size = 3.4, colour = ink, lineheight = 0.85) +
+  geom_text(data = cmid, aes(x = x, y = -14, label = lab), size = 5, colour = ink) +
   annotate("rect", xmin = 0.5, xmax = ncol(M) + 0.5, ymin = 0.5, ymax = nrow(M) + 0.5,
            fill = NA, colour = ink, linewidth = 0.4) +
   scale_fill_identity(guide = "legend", breaks = vote_col,
                       labels = c("vote manquant", "vote pour", "vote contre"), name = NULL) +
   scale_y_reverse(expand = c(0, 0)) +
   scale_x_continuous(expand = c(0, 0)) +
-  coord_cartesian(xlim = c(-560, ncol(M) + 0.5), clip = "off") +   # left part of the panel holds the class labels
+  coord_cartesian(xlim = c(-820, ncol(M) + 0.5), clip = "off") +   # left part of the panel holds the class labels
   labs(x = NULL, y = NULL) +
   theme_void(base_size = 11) +
   theme(legend.position = "bottom", legend.key = element_rect(colour = ink, linewidth = 0.3),
+        legend.text = element_text(size = 15), legend.key.size = unit(0.7, "cm"),
         plot.margin = margin(10, 10, 8, 10))
 
-p <- p1 + labs(
-    title = sprintf("%s : votes réordonnés, modèle MNAR %d × %d (ordre de la fig. 11 de l'article)", y, K, L),
-    subtitle = "Lignes = députés, colonnes = scrutins ; traits noirs = frontières des classes") +
-  theme(plot.title = element_text(face = "bold", hjust = 0.5, colour = ink, margin = margin(b = 4)),
-        plot.subtitle = element_text(hjust = 0.5, colour = ink2, size = 9, margin = margin(b = 14)))
+p <- p1 + labs(title = sprintf("%s, %d × %d, dans l'ordre de la fig. 11 de l'article", y, K, L)) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5, colour = ink, size = 18,
+                                  margin = margin(b = 22)))
 out <- file.path("results", "figures", "slides", sprintf("matrice_%s_article.png", y))
-ggsave(out, p, width = 11, height = 6.5, dpi = 300, bg = "white")
+ggsave(out, p, width = 12, height = 7.5, dpi = 300, bg = "white")
 
 cat("MP classes (paper order):\n"); print(desc[, .(classe = rang, n, txt)])
 cat("Ballot classes:\n")
