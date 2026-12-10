@@ -84,8 +84,7 @@ on that day, so they can be left out of the likelihood rather than counted as mi
 
 ## Results
 
-- `results/RESULTATS_POUR_SLIDES.md`: summary of every result (in French), figures and how
-  to read them.
+- `results/README.md`: summary of the results and list of the figures.
 - `results/figures/`: descriptive figures (`05`); `results/figures/slides/`: slide figures
   (`06`, `07`, `09`, `10`).
 - `results/tables/`: CSV tables (group statistics, agreement, ICL).
