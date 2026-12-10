@@ -16,12 +16,15 @@ data/processed/*
 # Outputs: figures, tables, fits (small .rds), logs and the results summary are committed
 results/*
 !results/.gitkeep
-!results/RESULTATS_POUR_SLIDES.md
+!results/README.md
 !results/seat_changes_2025.csv
 !results/figures/
 !results/tables/
 !results/fits/
 !results/logs/
+
+# Papers and slides (not redistributed)
+*.pdf
 
 # OS / editor
 .DS_Store
