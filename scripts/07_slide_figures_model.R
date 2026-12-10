@@ -94,17 +94,16 @@ for (y in years) {
     geom_hline(yintercept = head(rcut, -1) + 0.5, colour = ink, linewidth = 0.25) +
     geom_vline(xintercept = head(ccut, -1) + 0.5, colour = ink, linewidth = 0.25) +
     geom_text(data = lab, aes(x = ncol(M) + 15, y = mid, label = txt), hjust = 0,
-              size = 2.6, colour = ink) +
+              size = 3.3, colour = ink) +
     scale_fill_identity(guide = "legend", breaks = vote_col, labels = names(vote_col)) +
     scale_y_reverse(expand = c(0, 0)) +
     scale_x_continuous(expand = c(0, 0)) +
     coord_cartesian(clip = "off") +
-    labs(title = sprintf("%s : votes réordonnés par classes (%d × %d blocs)", y, size[[y]][1], size[[y]][2]),
-         subtitle = sprintf("%d députés (lignes, couleur du groupe à gauche) × %d scrutins (colonnes)",
-                            nrow(M), ncol(M)),
-         x = "Scrutins, par classe", y = "Députés, par classe") +
+    labs(x = sprintf("%d scrutins, par classe", ncol(M)),
+         y = sprintf("%d députés, par classe", nrow(M))) +
     theme(panel.grid = element_blank(), axis.text = element_blank(),
-          legend.key.size = unit(0.4, "cm"), plot.margin = margin(8, 150, 8, 8))
+          axis.title = element_text(colour = ink, size = 13), legend.text = element_text(size = 15),
+          legend.key.size = unit(0.7, "cm"), plot.margin = margin(8, 210, 8, 8))
   save_fig(p, sprintf("matrice_%s%s.png", y, tag(y)), w = 10, h = 6.5)
 }
 

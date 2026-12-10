@@ -82,9 +82,9 @@ seats <- rbindlist(lapply(c("2018", "2025"), function(yr) {
   pts[, `:=`(year = yr, groupe = rep(cy$groupe, cy$sieges))]
 }))
 seats <- groups[seats, on = .(year, groupe)]
-# Legend under each hemicycle: coloured dot + "group seats", 5 per line, seating order
+# Legend under each hemicycle: coloured dot + "group seats", 4 per line, seating order
 lab <- copy(compo)[, i := seq_len(.N) - 1L, by = year]
-lab[, `:=`(x = -1.05 + (i %% 5) * 0.44, y = -0.13 - (i %/% 5) * 0.12)]
+lab[, `:=`(x = -1.05 + (i %% 4) * 0.56, y = -0.14 - (i %/% 4) * 0.15)]
 # Put whole items on each line (never split "group : name" across lines)
 pack_lines <- function(items, width) {
   lines <- character(0); cur <- ""
@@ -95,28 +95,33 @@ pack_lines <- function(items, width) {
   paste(c(lines, cur), collapse = "
 ")
 }
-noms <- compo[, .(x = -1.08, y = min(lab[year == .BY$year, y]) - 0.1,
-                  txt = pack_lines(paste0(groupe, " : ", nom), 100)),
+noms <- compo[, .(x = -1.08, y = min(lab[year == .BY$year, y]) - 0.12,
+                  txt = pack_lines(paste0(groupe, " : ", nom), 75)),
                by = year]
 enp <- compo[, .(enp = 1 / sum((sieges / sum(sieges))^2), n = sum(sieges), g = .N), by = year]
 strip <- setNames(sprintf("%s : %d députés, %d groupes", enp$year, enp$n, enp$g),
                   enp$year)
 p <- ggplot(seats, aes(x, y)) +
   geom_point(aes(colour = col), size = 1.9) +
-  geom_point(data = lab, aes(colour = col), size = 3) +
-  geom_text(data = lab, aes(x = x + 0.04, label = paste(groupe, sieges)), colour = ink, size = 3.3, hjust = 0) +
-  geom_text(data = noms, aes(label = txt), colour = ink2, size = 2.5, hjust = 0, vjust = 1, lineheight = 1.05) +
+  geom_point(data = lab, aes(colour = col), size = 4) +
+  geom_text(data = lab, aes(x = x + 0.05, label = paste(groupe, sieges)), colour = ink, size = 4.6, hjust = 0) +
+  geom_text(data = noms, aes(label = txt), colour = ink, size = 3.1, hjust = 0, vjust = 1, lineheight = 1.05) +
   scale_colour_identity() +
   facet_wrap(~ year, labeller = as_labeller(strip)) +
-  coord_fixed(xlim = c(-1.08, 1.08), ylim = c(-0.74, 1.02), clip = "off") +
-  labs(title = "Composition de l'Assemblée nationale",
-       caption = paste0("Sources : 2018, données de l'article (Frisch et al., 2022) ; 2025, data.assemblee-nationale.fr, députés en fonction au ",
-                        format(last_day, "%d/%m/%Y"), ".")) +
-  theme_void(base_size = 12) +
-  theme(plot.title = element_text(face = "bold", colour = ink, hjust = 0.5, margin = margin(b = 14)), strip.text = element_text(colour = ink, face = "bold"),
-        plot.caption = element_text(colour = ink2, hjust = 0, size = 9, margin = margin(t = 0)),
+  coord_fixed(xlim = c(-1.08, 1.08), ylim = c(-0.98, 1.02), clip = "off") +
+  labs(caption = sprintf(paste0(
+    "Sources : 2018, données de l'article (Frisch et al., 2022) ; 2025, data.assemblee-nationale.fr.
+",
+    "2025 : %d personnes ont siégé dans l'année (suppléants des ministres, élections partielles). ",
+    "L'hémicycle montre les %d députés en fonction au %s ;
+la matrice des votes garde les %d, ",
+    "chacun uniquement sur les scrutins où il était député (NA ailleurs)."),
+    length(in_office), sum(in_office), format(last_day, "%d/%m/%Y"), length(in_office))) +
+  theme_void(base_size = 14) +
+  theme(strip.text = element_text(colour = ink, face = "bold", size = 16, margin = margin(b = 6)),
+        plot.caption = element_text(colour = ink, hjust = 0, size = 11, lineheight = 1.1, margin = margin(t = 6)),
         plot.margin = margin(8, 8, 8, 8))
-save_fig(p, "hemicycles_2018_2025.png", w = 11, h = 5.5)
+save_fig(p, "hemicycles_2018_2025.png", w = 12, h = 7)
 
 # ---- 2. Participation by group, both years ---------------------------------------
 gp <- rbind(grp[, .(year, groupe, famille = as.character(famille), ordre, participation)],
@@ -127,23 +132,20 @@ gp[, label := factor(paste(year, groupe), levels = rev(unique(paste(year, groupe
 p <- ggplot(gp, aes(participation, label)) +
   geom_segment(aes(x = 0, xend = participation, yend = label), colour = grid_col, linewidth = 0.6) +
   geom_point(aes(colour = year), size = 3.2) +
-  geom_text(aes(label = sprintf("%.0f %%", 100 * participation)), hjust = -0.45, size = 3.2, colour = ink2) +
+  geom_text(aes(label = sprintf("%.0f %%", 100 * participation)), hjust = -0.45, size = 4, colour = ink) +
   scale_colour_manual(values = year_col) +
   scale_y_discrete(labels = function(x) sub("^\\d{4} ", "", x)) +
   scale_x_continuous(labels = function(x) paste0(100 * x, " %"), limits = c(0, 0.42),
                      expand = expansion(mult = c(0, 0.02))) +
   facet_grid(famille ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  labs(title = "On vote plus souvent en 2025",
-       subtitle = sprintf("Participation = part des scrutins où le député a voté oui ou non.
-Manquants : %.1f %% en 2018, %.1f %% en 2025 (médiane par député : %.0f %% puis %.0f %% de participation)",
-                          100 * (1 - tot$participation[1]), 100 * (1 - tot$participation[2]),
-                          100 * tot$mediane[1], 100 * tot$mediane[2]),
-       x = "Participation (1 − taux de manquants)", y = NULL,
-       caption = "Taux d'un groupe = votes exprimés de ses députés / scrutins où ils étaient députés.
-Abstention, non-vote et absence comptent comme manquants.") +
-  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1),
-        panel.grid.major.y = element_blank(), plot.subtitle = element_text(size = 9.5))
-save_fig(p, "participation_groupes.png", w = 9, h = 6.5)
+  labs(title = "Participation aux scrutins par groupe, 2018 et 2025",
+       x = "Participation (part des scrutins où le député a voté pour ou contre)", y = NULL) +
+  guides(colour = guide_legend(override.aes = list(size = 4.5))) +
+  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, size = 13),
+        axis.text.y = element_text(colour = ink, size = 12), axis.text.x = element_text(size = 11),
+        axis.title.x = element_text(size = 12), legend.text = element_text(size = 14),
+        plot.title = element_text(size = 16), panel.grid.major.y = element_blank())
+save_fig(p, "participation_groupes.png", w = 9, h = 7)
 
 # ---- 3. Participation vs share of yes --------------------------------------------
 fam_col <- c("Gauche" = "#CC2443", "Centre" = "#E3A600", "Droite" = "#1F4E9C",
