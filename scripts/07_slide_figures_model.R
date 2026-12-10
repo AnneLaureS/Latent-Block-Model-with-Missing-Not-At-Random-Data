@@ -1,6 +1,8 @@
 # Figures for the slides on the fitted LBM-MNAR models (French labels), 2018 vs 2025.
-# Run from the repo root:  Rscript scripts/07_slide_figures_model.R [K] [L]
-# Uses results/fits/<year>_mnar_K<K>_L<L>.rds (default 14 x 14, the paper's choice).
+# Run from the repo root:  Rscript scripts/07_slide_figures_model.R [K] [L] [K2025] [L2025]
+# Uses results/fits/<year>_mnar_K<K>_L<L>.rds (default 14 x 14, the paper's choice);
+# K2025 L2025 give another size for 2025 only (e.g. 14 14 18 18). Any size other than
+# 14 x 14 is added to the file names (matrice_2025_18x18.png, classes_groupes_18x18.png...).
 # Writes results/figures/slides/:
 #   matrice_2018.png, matrice_2025.png   votes reordered by MP class and ballot class (paper Fig. 11)
 #   classes_groupes.png                  political groups inside each MP class
@@ -14,6 +16,11 @@ library(ggplot2)
 args <- commandArgs(TRUE)
 K <- if (length(args) >= 1) as.integer(args[1]) else 14L
 L <- if (length(args) >= 2) as.integer(args[2]) else 14L
+size <- list(`2018` = c(K, L),
+             `2025` = c(if (length(args) >= 3) as.integer(args[3]) else K,
+                        if (length(args) >= 4) as.integer(args[4]) else L))
+tag <- function(y) if (all(size[[y]] == 14L)) "" else sprintf("_%dx%d", size[[y]][1], size[[y]][2])
+tag_all <- paste0(unique(c(tag("2018"), tag("2025"))), collapse = "")
 
 out <- file.path("results", "figures", "slides")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
@@ -34,7 +41,7 @@ save_fig <- function(p, name, w, h) {
 # ---- Fits and the matching vote matrices ---------------------------------------
 years <- c("2018", "2025")
 fits <- setNames(lapply(years, function(y) {
-  readRDS(file.path("results", "fits", sprintf("%s_mnar_K%d_L%d.rds", y, K, L)))
+  readRDS(file.path("results", "fits", sprintf("%s_mnar_K%d_L%d.rds", y, size[[y]][1], size[[y]][2])))
 }), years)
 X <- setNames(lapply(years, function(y) {
   v <- load_votes(if (y == "2018") file.path("data", "raw", "2018") else file.path("data", "processed", y))
@@ -80,7 +87,7 @@ for (y in years) {
   rcut <- cumsum(table(m$rang))
   ccut <- cumsum(table(crank[f$cols]))
   strip <- data.table(r = seq_along(ro), fill = m$col[match(ro, m$i)])
-  lab <- desc[year == y][, `:=`(mid = rcut[rang] - n / 2)]
+  lab <- desc[year == y][, `:=`(mid = rcut[rang] - n / 2)][n >= 5]   # tiny classes: no label (they would overlap)
   p <- ggplot(dt, aes(c, r)) +
     geom_raster(aes(fill = fill)) +
     geom_tile(data = strip, aes(x = -12, y = r, fill = fill), width = 18, height = 1) +
@@ -92,13 +99,13 @@ for (y in years) {
     scale_y_reverse(expand = c(0, 0)) +
     scale_x_continuous(expand = c(0, 0)) +
     coord_cartesian(clip = "off") +
-    labs(title = sprintf("%s : votes réordonnés par classes (%d × %d blocs)", y, K, L),
+    labs(title = sprintf("%s : votes réordonnés par classes (%d × %d blocs)", y, size[[y]][1], size[[y]][2]),
          subtitle = sprintf("%d députés (lignes, couleur du groupe à gauche) × %d scrutins (colonnes)",
                             nrow(M), ncol(M)),
          x = "Scrutins, par classe", y = "Députés, par classe") +
     theme(panel.grid = element_blank(), axis.text = element_blank(),
           legend.key.size = unit(0.4, "cm"), plot.margin = margin(8, 150, 8, 8))
-  save_fig(p, sprintf("matrice_%s.png", y), w = 10, h = 6.5)
+  save_fig(p, sprintf("matrice_%s%s.png", y, tag(y)), w = 10, h = 6.5)
 }
 
 # ---- 2. Groups inside each MP class -------------------------------------------------
@@ -118,7 +125,7 @@ p <- ggplot(cg, aes(mid, classe)) +
        x = "Nombre de députés", y = NULL,
        caption = "Groupes de moins de 12 députés dans une classe : non étiquetés (couleurs de l'hémicycle).") +
   theme(panel.grid.major.y = element_blank())
-save_fig(p, "classes_groupes.png", w = 10, h = 5.5)
+save_fig(p, sprintf("classes_groupes%s.png", tag_all), w = 10, h = 5.5)
 
 # ---- 3. MP propensities (paper Fig. 12) ------------------------------------------------
 s2 <- rbindlist(lapply(years, function(y) with(fits[[y]]$par,
@@ -138,7 +145,7 @@ p <- ggplot(mp, aes(nuA, nuB)) +
        subtitle = "Un point par député (couleur de son groupe) ; étiquette = médiane du groupe (2018)",
        x = expression(nu^{(A)}*" : propension à voter, quel que soit le vote"),
        y = expression(nu^{(B)}*" : effet MNAR (> 0 : vient surtout voter oui)"))
-save_fig(p, "propensions.png", w = 10, h = 5)
+save_fig(p, sprintf("propensions%s.png", tag_all), w = 10, h = 5)
 
 # ---- Numbers for the slides ----------------------------------------------------------------
 ari <- function(a, b) {   # adjusted Rand index

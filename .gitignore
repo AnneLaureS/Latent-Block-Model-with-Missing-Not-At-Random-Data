@@ -13,9 +13,15 @@ data/raw/*/*
 data/processed/*
 !data/processed/.gitkeep
 
-# Outputs
+# Outputs: figures, tables, fits (small .rds), logs and the results summary are committed
 results/*
 !results/.gitkeep
+!results/RESULTATS_POUR_SLIDES.md
+!results/seat_changes_2025.csv
+!results/figures/
+!results/tables/
+!results/fits/
+!results/logs/
 
 # OS / editor
 .DS_Store

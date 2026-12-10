@@ -1,0 +1,86 @@
+seat,departement,prenom,nom,groupe,debut,fin,cause_debut,cause_fin
+01-3,Ain,Sophie,Delorme Duret,EPR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+01-3,Ain,Olga,Givernet,EPR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+09-2,Ariège,Laurent,Panifous,LIOT,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+09-2,Ariège,Audrey,Abadie-Amiel,LIOT,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+099-1,Français établis hors de France,Roland,Lescure,EPR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+099-1,Français établis hors de France,Christopher,Weissberg,EPR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+099-11,Français établis hors de France,Remi,Provendier,EPR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+099-11,Français établis hors de France,Anne,Genetet,EPR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+099-2,Français établis hors de France,Eléonore,Caroit,EPR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+099-2,Français établis hors de France,Benoît,Larrouquis,EPR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+099-5,Français établis hors de France,Stéphane,Vojetta,EPR,2024-07-08,2025-07-11,élections générales,Démission d'office sur décision du Conseil constitutionnel
+099-5,Français établis hors de France,Nathalie,Coggia,EPR,2025-10-13,,"élection partielle, remplacement d'un député démissionnaire d'office",
+099-6,Français établis hors de France,Marie-Ange,Rousselot,EPR,2024-10-22,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+099-6,Français établis hors de France,Marc,Ferracci,EPR,2025-11-06,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+14-6,Calvados,Élisabeth,Borne,EPR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+14-6,Calvados,Freddy,Sertin,EPR,2025-01-24,2025-11-12,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+14-6,Calvados,Élisabeth,Borne,EPR,2025-11-13,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+28-1,Eure-et-Loir,Isabelle,Mesnard,EPR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+28-1,Eure-et-Loir,Guillaume,Kasbarian,EPR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+28-2,Eure-et-Loir,Olivier,Marleix,DR,2024-07-08,2025-07-07,élections générales,Décès
+28-2,Eure-et-Loir,Christelle,Minard,DR,2025-07-08,,remplacement d'un député décédé,
+2A-1,Corse-du-Sud,Laurent,Marcangeli,HOR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+2A-1,Corse-du-Sud,Xavier,Lacombe,HOR,2025-01-24,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+2A-1,Corse-du-Sud,Laurent,Marcangeli,HOR,2025-11-06,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+36-2,Indre,Nicolas,Forissier,DR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+36-2,Indre,Alix,Fruchon,DR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+38-7,Isère,Yannick,Neuder,DR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+38-7,Isère,Sylvie,Dezarnaud,DR,2025-01-24,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+38-7,Isère,Yannick,Neuder,DR,2025-11-06,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+39-2,Jura,Marie-Christine,Dalloz,DR,2024-07-08,2025-02-13,élections générales,Annulation de l'élection sur décision du Conseil constitutionnel
+39-2,Jura,Marie-Christine,Dalloz,DR,2025-04-07,,"élection partielle, suite à l'annulation de l'élection d'un député",
+40-1,Landes,Fabien,Lainé,DEM,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+40-1,Landes,Geneviève,Darrieussecq,DEM,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+45-1,Loiret,Stéphanie,Rist,EPR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+45-1,Loiret,Stéphane,Chouin,EPR,2025-11-13,2025-11-13,remplacement d'un député nommé au Gouvernement,Démission
+56-1,Morbihan,Anne,Le Hénanff,HOR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+56-1,Morbihan,Michel,Criaud,HOR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+59-10,Nord,Gérald,Darmanin,EPR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+59-10,Nord,Vincent,Ledoux,EPR,2025-01-24,,remplacement d'un député nommé au Gouvernement,
+59-14,Nord,Pierre,Marle,HOR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+59-14,Nord,Paul,Christophe,HOR,2025-01-24,2026-04-06,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,"Démission pour cause d’incompatibilité prévue aux articles LO 137, LO 137-1, LO 141 ou LO 141-1 du code électoral"
+59-21,Nord,Salvatore,Castiglione,LIOT,2024-10-22,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+59-21,Nord,Valérie,Létard,LIOT,2025-11-06,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+61-2,Orne,Véronique,Louwagie,DR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+61-2,Orne,Thierry,Liger,DR,2025-01-24,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+61-2,Orne,Véronique,Louwagie,DR,2025-11-06,2026-04-21,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,"Démission pour cause d’incompatibilité prévue aux articles LO 137, LO 137-1, LO 141 ou LO 141-1 du code électoral"
+62-2,Pas-de-Calais,Pauline,Levasseur,EPR,2024-10-22,2025-11-12,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+62-2,Pas-de-Calais,Agnès,Pannier-Runacher,EPR,2025-11-13,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+63-5,Puy-de-Dôme,André,Chassaigne,GDR,2024-07-08,2025-03-31,élections générales,"Démission pour cause d’incompatibilité prévue aux articles LO 137, LO 137-1, LO 141 ou LO 141-1 du code électoral"
+63-5,Puy-de-Dôme,Julien,Brugerolles,GDR,2025-04-01,,"remplacement d'un député ayant démissionné pour cause d’incompatibilité prévue aux articles LO 137, LO 137-1, LO 141 ou LO 141-1 du code électoral",
+67-7,Bas-Rhin,Eliane,Kremer,DR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+67-7,Bas-Rhin,Patrick,Hetzel,DR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+69-9,Rhône,Pascale,Bay,DR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+69-9,Rhône,Alexandre,Portier,DR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+71-5,Saône-et-Loire,Arnaud,Sanvert,RN,2024-07-08,2025-03-07,élections générales,Annulation de l'élection sur décision du Conseil constitutionnel
+71-5,Saône-et-Loire,Sébastien,Martin,DR,2025-05-26,2025-11-12,"élection partielle, suite à l'annulation de l'élection d'un député",Nomination comme membre du Gouvernement
+71-5,Saône-et-Loire,Lionel,Duparay,DR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+73-1,Savoie,Didier,Padey,DEM,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+73-1,Savoie,Marina,Ferrari,DEM,2025-01-24,2025-11-12,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,Nomination comme membre du Gouvernement
+73-1,Savoie,Didier,Padey,DEM,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+74-2,Haute-Savoie,Danièle,Carteron,EPR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+74-2,Haute-Savoie,Antoine,Armand,EPR,2025-01-24,2026-04-27,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,"Démission pour cause d’incompatibilité prévue aux articles LO 137, LO 137-1, LO 141 ou LO 141-1 du code électoral"
+75-13,Paris,David,Amiel,EPR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+75-13,Paris,Catherine,Ibled,EPR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+75-2,Paris,Jean,Laussucq,EPR,2024-07-08,2025-07-11,élections générales,Démission d'office sur décision du Conseil constitutionnel
+75-2,Paris,Michel,Barnier,DR,2025-09-29,,"élection partielle, remplacement d'un député démissionnaire d'office",
+75-4,Paris,Emmanuelle,Hoffman,EPR,2024-10-22,2025-11-05,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+75-4,Paris,Astrid,Panosyan-Bouvet,EPR,2025-11-06,2026-08-04,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,Prolongation de mission temporaire
+76-9,Seine-Maritime,David,Guerin,HOR,2024-10-22,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+76-9,Seine-Maritime,Marie-Agnès,Poussier-Winsback,HOR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+77-3,Seine-et-Marne,Michel,Gonord,DR,2024-10-28,2025-01-23,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+77-3,Seine-et-Marne,Jean-Louis,Thiériot,DR,2025-01-24,,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,
+78-10,Yvelines,Aurore,Bergé,EPR,2024-07-08,2025-01-23,élections générales,Nomination comme membre du Gouvernement
+78-10,Yvelines,Anne-Sophie,Ronceret,EPR,2025-01-24,,remplacement d'un député nommé au Gouvernement,
+82-1,Tarn-et-Garonne,Brigitte,Barèges,UDR,2024-07-08,2025-07-11,élections générales,Démission d'office sur décision du Conseil constitutionnel
+82-1,Tarn-et-Garonne,Pierre-Henri,Carbonnel,UDR,2025-10-13,,"élection partielle, remplacement d'un député démissionnaire d'office",
+92-13,Hauts-de-Seine,Christophe,Mongardien,EPR,2024-10-22,2025-01-13,remplacement d'un député nommé au Gouvernement,Reprise de l'exercice du mandat d'un ancien membre du Gouvernement
+92-13,Hauts-de-Seine,Maud,Bregeon,EPR,2025-01-14,2025-11-12,reprise de l'exercice du mandat d'un ancien membre du Gouvernement,Nomination comme membre du Gouvernement
+92-13,Hauts-de-Seine,Christophe,Mongardien,EPR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+94-5,Val-de-Marne,Mathieu,Lefèvre,EPR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+94-5,Val-de-Marne,Sandrine,Lalanne,EPR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+94-7,Val-de-Marne,Vincent,Jeanbrun,DR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+94-7,Val-de-Marne,Nicolas,Tryzna,DR,2025-11-13,,remplacement d'un député nommé au Gouvernement,
+95-4,Val-d'Oise,Naïma,Moutchou,HOR,2024-07-08,2025-11-12,élections générales,Nomination comme membre du Gouvernement
+95-4,Val-d'Oise,Benoît,Blanchard,HOR,2025-11-13,,remplacement d'un député nommé au Gouvernement,

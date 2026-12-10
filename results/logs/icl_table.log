@@ -1,0 +1,13 @@
+Message d'avis :
+le package 'data.table' a été compilé avec la version R 4.5.2 
+Message d'avis :
+le package 'ggplot2' a été compilé avec la version R 4.5.2 
+     year  model     K     L        ICL          J converged    minutes
+   <char> <char> <int> <int>      <num>      <num>    <lgcl>      <num>
+1:   2018   MNAR    14    14 -252709.90 -252933.10      TRUE  73.810553
+2:   2018   MNAR     3     5 -261580.02 -263916.36      TRUE   7.577085
+3:   2025   MNAR    18    18 -370111.37 -371099.23      TRUE  50.015870
+4:   2025   MNAR    14    14 -371113.49 -372984.62      TRUE  70.945694
+5:   2025   MNAR    10    10 -375203.48 -377711.56      TRUE  17.294599
+6:   2025    MAR    19    23 -379343.96 -377794.08      TRUE  78.252742
+7:   2025    MAR    14    14 -380462.50 -380599.79      TRUE 117.512673
